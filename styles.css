@@ -1338,3 +1338,54 @@ main ul {
         width: 100%;
     }
 }
+/* LSN Campus Timetable - Smaller & Centred */
+
+.lsn-timetable {
+    display: block;
+
+    width: 100%;
+    max-width: 500px;
+
+    height: auto;
+
+    margin: 30px auto;
+
+    border: 3px solid #d6a3f5;
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 15px rgba(214, 163, 245, 0.35);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.lsn-timetable:hover {
+    transform: scale(1.02);
+
+    box-shadow:
+        0 0 25px rgba(214, 163, 245, 0.55);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .lsn-timetable {
+        width: 100%;
+        max-width: 100%;
+        margin: 20px auto;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .lsn-timetable {
+        transition: none;
+    }
+
+    .lsn-timetable:hover {
+        transform: none;
+    }
+}
