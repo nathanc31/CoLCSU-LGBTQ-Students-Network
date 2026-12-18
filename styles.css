@@ -500,3 +500,90 @@ footer {
 .section.hidden {
     display: none;
 }
+
+/* Christmas Lights */
+
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.christmas-lights span {
+  width: 14px;
+  height: 22px;
+  background: red;
+  border-radius: 50%;
+  margin-top: 8px;
+  box-shadow: 0 0 15px currentColor;
+  animation: christmasGlow 2s infinite alternate;
+}
+
+/* Rainbow Colours */
+
+.christmas-lights span:nth-child(6n + 1) {
+  background: red;
+  color: red;
+}
+
+.christmas-lights span:nth-child(6n + 2) {
+  background: orange;
+  color: orange;
+}
+
+.christmas-lights span:nth-child(6n + 3) {
+  background: yellow;
+  color: yellow;
+}
+
+.christmas-lights span:nth-child(6n + 4) {
+  background: limegreen;
+  color: limegreen;
+}
+
+.christmas-lights span:nth-child(6n + 5) {
+  background: dodgerblue;
+  color: dodgerblue;
+}
+
+.christmas-lights span:nth-child(6n + 6) {
+  background: violet;
+  color: violet;
+}
+
+/* Flashing Animation */
+
+.christmas-lights span:nth-child(even) {
+  animation-delay: 1s;
+}
+
+@keyframes christmasGlow {
+  from {
+    opacity: 0.5;
+    box-shadow: 0 0 5px currentColor;
+  }
+
+  to {
+    opacity: 1;
+    box-shadow:
+      0 0 15px currentColor,
+      0 0 25px currentColor;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-lights span {
+    animation: none;
+    opacity: 1;
+  }
+}
