@@ -1445,3 +1445,42 @@ main ul {
         font-size: 1.4rem;
     }
 }
+/* ============================================================
+   LSN CALENDAR - DESKTOP AND MOBILE
+   ============================================================ */
+
+/* Desktop */
+
+.calendar-desktop {
+    display: block;
+}
+
+.calendar-mobile {
+    display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .calendar-desktop {
+        display: none;
+    }
+
+    .calendar-mobile {
+        display: block;
+        text-align: center;
+        padding: 25px 10px;
+    }
+
+    .calendar-mobile p {
+        margin-bottom: 20px;
+    }
+
+    .calendar-mobile .lsn-button {
+        display: inline-flex;
+        width: auto;
+        max-width: 100%;
+        text-align: center;
+    }
+}
