@@ -1484,3 +1484,34 @@ main ul {
         text-align: center;
     }
 }
+/* LSN Calendar - Responsive Display */
+
+.calendar-desktop {
+    display: block;
+    width: 100%;
+}
+
+.calendar-mobile {
+    display: none;
+}
+
+/* Smaller screens */
+
+@media (max-width: 1000px) {
+
+    .calendar-desktop {
+        display: none;
+    }
+
+    .calendar-mobile {
+        display: block;
+        text-align: center;
+        padding: 30px 15px;
+    }
+
+    .calendar-mobile .lsn-button {
+        display: inline-flex;
+        width: auto;
+        max-width: 100%;
+    }
+}
