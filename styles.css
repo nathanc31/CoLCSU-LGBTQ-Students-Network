@@ -1222,3 +1222,119 @@ footer {
         transform: none;
     }
 }
+/* ============================================================
+   LSN 2027 - CENTRE ALL CONTENT
+   ============================================================ */
+
+/* Centre main content */
+
+main {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+    text-align: center;
+}
+
+/* Centre sections */
+
+main section,
+main .section {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+/* Centre headings */
+
+main h1,
+main h2,
+main h3,
+main h4 {
+    text-align: center;
+}
+
+/* Centre paragraphs */
+
+main p {
+    text-align: center;
+}
+
+/* Centre content blocks */
+
+main .block {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+
+    /* Remove left-only outline */
+    border-left: none;
+
+    /* Add bottom outline instead */
+    border-bottom: 3px solid #d6a3f5;
+
+    padding: 25px;
+}
+
+/* Centre buttons */
+
+main .lsn-button {
+    display: inline-flex;
+    margin: 20px auto;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Centre QR codes and images */
+
+main img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Centre lists */
+
+main ul {
+    padding-left: 0;
+    list-style-position: inside;
+    text-align: center;
+}
+
+/* Centre vacancy content */
+
+.vacancies-grid {
+    justify-content: center;
+    text-align: center;
+}
+
+/* Centre profile information */
+
+.profile-card {
+    justify-content: center;
+    text-align: center;
+}
+
+.profile-info,
+.profile-info h3,
+.profile-info p {
+    text-align: center;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    main {
+        padding: 0 15px;
+    }
+
+    main .block {
+        padding: 20px 10px;
+    }
+
+    main .lsn-button {
+        width: 100%;
+    }
+}
