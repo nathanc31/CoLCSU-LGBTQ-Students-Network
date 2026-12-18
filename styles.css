@@ -351,3 +351,15 @@ nav a {
         font-size: 1.4rem;
     }
 }
+/* ============================================
+   LSN 2027 - CENTRE INSTAGRAM QR CODE
+   ============================================ */
+
+#socials img[src="colcsu_lsn_qr.png"] {
+    display: block;
+    width: 235px;
+    max-width: 100%;
+    height: auto;
+
+    margin: 30px auto;
+}
