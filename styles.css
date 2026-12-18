@@ -1,17 +1,17 @@
 /* ============================================================
    LGBTQ+ STUDENTS' NETWORK
-   2027 WEBSITE REFRESH
-   MODERN OPEN LAYOUT - NO CONTENT CARDS
+   2027 NEON PRIDE WEBSITE
+   COMPLETE DESIGN SYSTEM
    ============================================================ */
 
 
 /* ============================================================
-   GLOBAL DESIGN SYSTEM
+   1. GLOBAL VARIABLES
    ============================================================ */
 
 :root {
 
-    /* Original rainbow background - unchanged */
+    /* ORIGINAL RAINBOW BACKGROUND - UNCHANGED */
 
     --bg-main: linear-gradient(
         135deg,
@@ -24,14 +24,42 @@
         #3a1f4a
     );
 
+    /* Backgrounds */
+
     --bg-nav: transparent;
     --bg-footer: #0a0a0f;
 
     /* Text */
 
-    --text-main: #e5e7eb;
-    --text-muted: #d1d5db;
-    --text-accent: #d6a3f5;
+    --text-main: #ffffff;
+    --text-muted: #e5e7eb;
+    --text-accent: #e0b3ff;
+
+    /* Neon colours */
+
+    --neon-purple: #d6a3f5;
+    --neon-pink: #ff8ce8;
+    --neon-blue: #7db7ff;
+    --neon-white: #ffffff;
+
+    /* Borders */
+
+    --border-bold: 3px solid var(--neon-purple);
+    --border-light: 2px solid var(--neon-purple);
+
+    /* Shadows */
+
+    --glow-purple:
+        0 0 12px rgba(214, 163, 245, 0.35);
+
+    --glow-strong:
+        0 0 18px rgba(214, 163, 245, 0.6);
+
+    /* Rounded edges */
+
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-full: 999px;
 
     /* Spacing */
 
@@ -43,19 +71,18 @@
 
     /* Typography */
 
-    --font-base: clamp(16px, 1.5vw, 19px);
+    --font-base: clamp(16px, 1.5vw, 20px);
     --font-title: clamp(2rem, 5vw, 4rem);
-    --font-section: clamp(1.8rem, 4vw, 3rem);
+    --font-section: clamp(1.7rem, 4vw, 3rem);
 
     /* Layout */
 
-    --content-width: 1100px;
-    --radius-full: 999px;
+    --content-width: 1200px;
 }
 
 
 /* ============================================================
-   GLOBAL RESET
+   2. GLOBAL RESET
    ============================================================ */
 
 *,
@@ -79,6 +106,8 @@ body {
 
 body {
 
+    /* Original background */
+
     background: var(--bg-main);
     background-attachment: fixed;
 
@@ -99,7 +128,10 @@ body {
     padding-top: 100px;
 }
 
-/* Responsive images */
+
+/* ============================================================
+   3. IMAGES
+   ============================================================ */
 
 img {
     max-width: 100%;
@@ -109,19 +141,27 @@ img {
 
 
 /* ============================================================
-   MAIN CONTENT
+   4. MAIN WEBSITE LAYOUT
    ============================================================ */
 
 main {
+
     width: 100%;
+
     max-width: var(--content-width);
+
     margin: 0 auto;
-    padding: 0 var(--space-sm);
+
+    padding: 0 30px;
+}
+
+section {
+    scroll-margin-top: 120px;
 }
 
 
 /* ============================================================
-   HEADER
+   5. WEBSITE HEADER
    ============================================================ */
 
 .header {
@@ -132,17 +172,22 @@ main {
 
     text-align: center;
 
-    color: white;
+    color: #ffffff;
 
     font-size: var(--font-title);
 
-    font-weight: 800;
+    font-weight: 900;
 
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
 
     line-height: 1.2;
 
     text-wrap: balance;
+
+    -webkit-text-stroke: 1px var(--neon-purple);
+
+    animation:
+        headerGlow 5s ease-in-out infinite alternate;
 }
 
 .header h1,
@@ -152,8 +197,25 @@ main {
 }
 
 
+/* Animated title */
+
+@keyframes headerGlow {
+
+    from {
+        text-shadow:
+            0 0 8px rgba(214, 163, 245, 0.4);
+    }
+
+    to {
+        text-shadow:
+            0 0 16px rgba(214, 163, 245, 0.8),
+            0 0 30px rgba(139, 92, 246, 0.4);
+    }
+}
+
+
 /* ============================================================
-   NAVIGATION - TRANSPARENT
+   6. NAVIGATION
    ============================================================ */
 
 nav {
@@ -184,17 +246,17 @@ nav {
     box-shadow: none;
 
     backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 
-/* Navigation buttons */
+/* Navigation links */
 
 nav a {
 
     display: inline-flex;
 
     align-items: center;
-
     justify-content: center;
 
     padding: 10px 22px;
@@ -207,35 +269,43 @@ nav a {
 
     text-decoration: none;
 
-    font-weight: 600;
+    font-weight: 800;
 
-    border: 1px solid #383842;
+    border: 3px solid var(--neon-purple);
+
+    box-shadow: var(--glow-purple);
 
     transition:
-        background 0.25s ease,
         transform 0.25s ease,
+        box-shadow 0.25s ease,
         border-color 0.25s ease;
 }
 
+
+/* Hover animation */
+
 nav a:hover {
 
-    background: #30303c;
+    transform: translateY(-3px);
 
-    border-color: var(--text-accent);
+    border-color: #ffffff;
 
-    transform: translateY(-2px);
+    box-shadow: var(--glow-strong);
 }
+
+
+/* Keyboard focus */
 
 nav a:focus-visible {
 
-    outline: 3px solid #fff;
+    outline: 3px solid #ffffff;
 
     outline-offset: 4px;
 }
 
 
 /* ============================================================
-   MOBILE HAMBURGER
+   7. HAMBURGER MENU
    ============================================================ */
 
 .hamburger {
@@ -248,7 +318,7 @@ nav a:focus-visible {
 
     background: #1f1f27;
 
-    border: 1px solid #383842;
+    border: 2px solid var(--neon-purple);
 
     border-radius: 12px;
 
@@ -273,38 +343,7 @@ nav a:focus-visible {
 }
 
 
-/* Mobile navigation */
-
-@media (max-width: 600px) {
-
-    nav {
-
-        flex-direction: column;
-
-        align-items: stretch;
-
-        gap: 8px;
-
-        padding: 12px;
-    }
-
-    .hamburger {
-        display: flex;
-        align-self: flex-end;
-    }
-
-    nav a {
-        display: none;
-    }
-
-    nav.open a {
-        display: flex;
-    }
-
-    body {
-        padding-top: 85px;
-    }
-}
+/* Hamburger animation */
 
 nav.open .hamburger span:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
@@ -320,7 +359,7 @@ nav.open .hamburger span:nth-child(3) {
 
 
 /* ============================================================
-   2027 SECTIONS - NO CARDS
+   8. MAIN SECTIONS - TRANSPARENT NEON OUTLINES
    ============================================================ */
 
 .section {
@@ -329,31 +368,63 @@ nav.open .hamburger span:nth-child(3) {
 
     max-width: 100%;
 
-    margin: 0 auto;
+    margin: 0 auto 55px;
 
-    padding: 50px 0;
+    padding: clamp(20px, 4vw, 45px);
 
-    /* No card background */
+    /* No dark cards */
 
     background: transparent;
 
-    /* No rounded card edges */
+    /* Bold outline */
 
-    border: none;
+    border: var(--border-bold);
 
-    border-radius: 0;
+    border-radius: var(--radius-md);
 
-    /* No card shadows */
-
-    box-shadow: none;
+    box-shadow: var(--glow-purple);
 
     opacity: 1;
 
     transform: none;
+
+    animation:
+        sectionEntrance 0.8s ease-out both;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 
-/* Preserve compatibility with existing JavaScript */
+/* Section hover */
+
+.section:hover {
+
+    border-color: #ffffff;
+
+    box-shadow:
+        0 0 18px rgba(214, 163, 245, 0.45);
+}
+
+
+/* Section entrance */
+
+@keyframes sectionEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Compatibility with existing visibility JS */
 
 .section.visible {
 
@@ -363,22 +434,15 @@ nav.open .hamburger span:nth-child(3) {
 }
 
 
-/* Hide sections intentionally marked hidden */
+/* Closed sections */
 
 .section.hidden {
     display: none;
 }
 
 
-/* Section spacing */
-
-section {
-    scroll-margin-top: 120px;
-}
-
-
 /* ============================================================
-   CONTENT BLOCKS - NO BOXES
+   9. CONTENT BLOCKS
    ============================================================ */
 
 .block {
@@ -387,15 +451,26 @@ section {
 
     margin: 25px auto;
 
-    padding: 0;
+    padding: 15px 25px;
 
     background: transparent;
 
-    border: none;
+    border-left: 5px solid var(--neon-purple);
 
     border-radius: 0;
 
     box-shadow: none;
+
+    transition:
+        border-color 0.3s ease,
+        padding-left 0.3s ease;
+}
+
+.block:hover {
+
+    border-color: #ffffff;
+
+    padding-left: 30px;
 }
 
 .block.visible {
@@ -404,7 +479,7 @@ section {
 
 
 /* ============================================================
-   TYPOGRAPHY
+   10. TYPOGRAPHY
    ============================================================ */
 
 h1,
@@ -413,30 +488,49 @@ h3 {
     line-height: 1.3;
 }
 
+
+/* Section headings */
+
 .section-title,
 .section h2 {
 
     font-size: var(--font-section);
 
-    font-weight: 800;
+    font-weight: 900;
 
     color: var(--text-accent);
 
     text-align: center;
 
     margin: 0 0 35px;
+
+    letter-spacing: 0.02em;
+
+    text-shadow:
+        0 0 12px rgba(214, 163, 245, 0.4);
 }
+
+
+/* Subheadings */
 
 .section h3 {
 
     font-size: clamp(1.3rem, 3vw, 2rem);
 
-    color: #e9befc;
+    font-weight: 800;
+
+    color: #ffffff;
 
     text-align: center;
 
     margin: 35px 0 20px;
+
+    text-shadow:
+        0 0 8px rgba(214, 163, 245, 0.35);
 }
+
+
+/* Paragraphs */
 
 p {
 
@@ -453,14 +547,16 @@ p {
 
 
 /* ============================================================
-   TEXT LINKS
+   11. LINKS
    ============================================================ */
 
 main a:not(.lsn-button) {
 
-    color: #e8c5ff;
+    color: #f0d5ff;
 
     text-underline-offset: 4px;
+
+    transition: color 0.25s ease;
 }
 
 main a:not(.lsn-button):hover {
@@ -477,7 +573,7 @@ button:focus-visible {
 
 
 /* ============================================================
-   PROFILE INFORMATION - NO CARDS
+   12. PROFILE ROWS
    ============================================================ */
 
 .profile-card {
@@ -488,20 +584,37 @@ button:focus-visible {
 
     gap: 25px;
 
-    max-width: 800px;
+    max-width: 850px;
 
     margin: 35px auto;
 
-    padding: 15px 0;
+    padding: 20px;
 
     background: transparent;
 
-    border: none;
+    border: var(--border-light);
 
-    border-radius: 0;
+    border-radius: var(--radius-md);
 
-    box-shadow: none;
+    box-shadow: var(--glow-purple);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
+
+.profile-card:hover {
+
+    transform: translateY(-3px);
+
+    border-color: #ffffff;
+
+    box-shadow: var(--glow-strong);
+}
+
+
+/* Profile images */
 
 .profile-icon {
 
@@ -515,6 +628,8 @@ button:focus-visible {
 
     overflow: hidden;
 
+    border: 3px solid var(--neon-purple);
+
     background: transparent;
 }
 
@@ -527,6 +642,9 @@ button:focus-visible {
     object-fit: cover;
 }
 
+
+/* Profile information */
+
 .profile-info {
     flex: 1;
 }
@@ -537,7 +655,7 @@ button:focus-visible {
 
     font-size: 1.3rem;
 
-    font-weight: 700;
+    font-weight: 800;
 
     margin: 0 0 8px;
 
@@ -557,7 +675,7 @@ button:focus-visible {
 
 
 /* ============================================================
-   BUTTONS
+   13. GLOBAL LSN BUTTONS
    ============================================================ */
 
 .lsn-button {
@@ -565,14 +683,13 @@ button:focus-visible {
     display: inline-flex;
 
     align-items: center;
-
     justify-content: center;
 
     padding: 14px 28px;
 
     border-radius: var(--radius-full);
 
-    border: none;
+    border: 3px solid #ffffff;
 
     background: linear-gradient(
         135deg,
@@ -580,35 +697,50 @@ button:focus-visible {
         #8b5cf6
     );
 
-    color: white;
+    color: #ffffff;
 
     font-size: 1rem;
 
-    font-weight: 600;
+    font-weight: 800;
 
     text-decoration: none;
 
     cursor: pointer;
 
+    box-shadow:
+        0 0 12px rgba(139, 92, 246, 0.35);
+
     transition:
         transform 0.25s ease,
-        filter 0.25s ease;
+        filter 0.25s ease,
+        box-shadow 0.25s ease;
 }
+
+
+/* Button hover */
 
 .lsn-button:hover {
 
-    transform: translateY(-3px);
+    transform:
+        translateY(-4px) scale(1.02);
 
     filter: brightness(1.15);
+
+    box-shadow:
+        0 0 18px rgba(139, 92, 246, 0.6);
 }
 
+
+/* Button click */
+
 .lsn-button:active {
+
     transform: translateY(0);
 }
 
 
 /* ============================================================
-   GAME AND SOCIAL LISTS
+   14. GAMES AND SOCIAL LISTS
    ============================================================ */
 
 .game-list,
@@ -628,7 +760,7 @@ button:focus-visible {
 
 
 /* ============================================================
-   VACANCIES - OPEN LAYOUT
+   15. VACANCIES
    ============================================================ */
 
 .vacancies-grid {
@@ -638,33 +770,46 @@ button:focus-visible {
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
 
-    gap: 70px;
+    gap: 35px;
 
     width: 100%;
 
     margin: 50px auto;
 }
 
+
+/* Individual vacancies */
+
 .vacancies-grid .section {
 
     max-width: 100%;
 
-    padding: 0;
-
     margin: 0;
+
+    padding: 25px;
 
     background: transparent;
 
-    border: none;
+    border: 3px solid var(--neon-purple);
 
-    border-radius: 0;
+    border-radius: var(--radius-md);
 
-    box-shadow: none;
+    box-shadow: var(--glow-purple);
+}
+
+
+/* Vacancy hover */
+
+.vacancies-grid .section:hover {
+
+    border-color: #ffffff;
+
+    box-shadow: var(--glow-strong);
 }
 
 
 /* ============================================================
-   SECTION SUBTITLES
+   16. SECTION SUBTITLES
    ============================================================ */
 
 .section-subtitle {
@@ -684,25 +829,23 @@ button:focus-visible {
 
 
 /* ============================================================
-   CAMPUS GROUPS
+   17. CAMPUS GROUPS
    ============================================================ */
 
 .campus-group {
 
     margin-bottom: 50px;
 
-    padding: 0;
+    padding: 20px 0;
 
     background: transparent;
 
-    border: none;
-
-    box-shadow: none;
+    border-bottom: 3px solid var(--neon-purple);
 }
 
 
 /* ============================================================
-   CALENDAR
+   18. CALENDAR
    ============================================================ */
 
 .fullwidth-calendar {
@@ -731,12 +874,14 @@ button:focus-visible {
 
     min-height: 450px;
 
-    border: none;
+    border: 3px solid var(--neon-purple);
+
+    border-radius: var(--radius-sm);
 }
 
 
 /* ============================================================
-   STUDENTS' UNION LOGO
+   19. STUDENTS' UNION LOGO
    ============================================================ */
 
 .colcsu-logo-container {
@@ -744,7 +889,6 @@ button:focus-visible {
     display: flex;
 
     justify-content: center;
-
     align-items: center;
 
     width: 100%;
@@ -763,7 +907,7 @@ button:focus-visible {
 
 
 /* ============================================================
-   FOOTER
+   20. FOOTER
    ============================================================ */
 
 footer {
@@ -787,27 +931,37 @@ footer {
     font-size: 0.9rem;
 
     line-height: 1.7;
+
+    border-top: 4px solid var(--neon-purple);
+
+    box-shadow:
+        0 -5px 20px rgba(181, 126, 220, 0.25);
 }
 
 
 /* ============================================================
-   PARALLAX
+   21. PARALLAX
    ============================================================ */
 
 .parallax {
+
     background: transparent;
+
+    background-attachment: scroll;
 }
 
 
 /* ============================================================
-   RESPONSIVE DESIGN
+   22. TABLET RESPONSIVENESS
    ============================================================ */
 
 @media (max-width: 992px) {
 
     .vacancies-grid {
+
         grid-template-columns: 1fr;
-        gap: 40px;
+
+        gap: 35px;
     }
 
     main {
@@ -817,15 +971,49 @@ footer {
 }
 
 
+/* ============================================================
+   23. MOBILE RESPONSIVENESS
+   ============================================================ */
+
 @media (max-width: 600px) {
+
+    body {
+        padding-top: 85px;
+    }
 
     main {
         padding: 0 18px;
     }
 
-    .section {
-        padding: 35px 0;
+    /* Mobile navigation */
+
+    nav {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 8px;
+
+        padding: 12px;
     }
+
+    .hamburger {
+
+        display: flex;
+
+        align-self: flex-end;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    nav.open a {
+        display: flex;
+    }
+
+    /* Mobile heading */
 
     .header {
 
@@ -833,6 +1021,28 @@ footer {
 
         padding: 30px 15px;
     }
+
+    /* Mobile sections */
+
+    .section {
+
+        padding: 25px 18px;
+
+        margin-bottom: 35px;
+
+        border-width: 2px;
+    }
+
+    /* Mobile blocks */
+
+    .block {
+
+        padding: 12px 15px;
+
+        border-left-width: 4px;
+    }
+
+    /* Mobile profiles */
 
     .profile-card {
 
@@ -847,6 +1057,8 @@ footer {
         text-align: center;
     }
 
+    /* Mobile buttons */
+
     .lsn-button {
 
         display: flex;
@@ -855,6 +1067,8 @@ footer {
 
         padding: 15px 20px;
     }
+
+    /* Mobile headings */
 
     .section h2 {
         font-size: 1.8rem;
@@ -872,7 +1086,7 @@ footer {
 
 
 /* ============================================================
-   CHRISTMAS LIGHTS
+   24. CHRISTMAS LIGHTS
    ============================================================ */
 
 .christmas-lights {
@@ -898,22 +1112,28 @@ footer {
     overflow: hidden;
 }
 
+
+/* Christmas bulbs */
+
 .christmas-lights span {
 
     width: 14px;
+
     height: 22px;
 
     margin-top: 8px;
 
     border-radius: 50%;
 
-    animation: christmasGlow 2s infinite alternate;
+    animation:
+        christmasGlow 2s infinite alternate;
 
-    box-shadow: 0 0 15px currentColor;
+    box-shadow:
+        0 0 15px currentColor;
 }
 
 
-/* Rainbow Christmas bulb colours */
+/* Rainbow colours */
 
 .christmas-lights span:nth-child(6n + 1) {
     background: red;
@@ -945,21 +1165,28 @@ footer {
     color: violet;
 }
 
+
+/* Alternate bulb timing */
+
 .christmas-lights span:nth-child(even) {
     animation-delay: 1s;
 }
 
 
-/* Christmas lights animation */
+/* Christmas glow */
 
 @keyframes christmasGlow {
 
     from {
+
         opacity: 0.5;
-        box-shadow: 0 0 5px currentColor;
+
+        box-shadow:
+            0 0 5px currentColor;
     }
 
     to {
+
         opacity: 1;
 
         box-shadow:
@@ -970,7 +1197,7 @@ footer {
 
 
 /* ============================================================
-   ACCESSIBILITY
+   25. ACCESSIBILITY
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -983,9 +1210,15 @@ footer {
     *::before,
     *::after {
 
-        animation-duration: 0.01ms !important;
+        animation: none !important;
 
-        transition-duration: 0.01ms !important;
+        transition: none !important;
+
+        scroll-behavior: auto !important;
     }
 
+    .section {
+        opacity: 1;
+        transform: none;
+    }
 }
