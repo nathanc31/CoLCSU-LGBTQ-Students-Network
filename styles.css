@@ -145,3 +145,90 @@ footer { display: block; clear: both; width: 100%; padding: 35px 20px; margin-to
   .section { opacity: 1; transform: none; }
   .lsn-timetable:hover,.profile-card:hover,nav a:hover,.lsn-button:hover { transform: none; }
 }
+
+
+/* ============================================================
+   2027 MODERN EDITORIAL DESIGN
+   Clean, bold, flat accents with subtle motion, not neon.
+   ============================================================ */
+:root {
+  --text-accent: #f2cbf7;
+  --neon-purple: #e1b8ee; /* Legacy variable name kept for compatibility */
+  --border-bold: 2px solid rgba(244,216,251,.85);
+  --border-light: 1px solid rgba(244,216,251,.8);
+  --glow-purple: none;
+  --glow-strong: none;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+/* Preserve the existing rainbow gradient without overlays. */
+body { background: var(--bg-main); background-attachment: fixed; }
+.header {
+  -webkit-text-stroke: 0;
+  animation: none;
+  text-shadow: none;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+.section {
+  border: var(--border-bold);
+  border-radius: var(--radius-md);
+  background: transparent;
+  box-shadow: none;
+  animation: cleanEnter .55s ease-out both;
+  transition: border-color .22s ease,background-color .22s ease;
+}
+.section:hover { border-color: #fff; box-shadow: none; }
+.section-title,.section h2 {
+  color: var(--text-accent);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  text-shadow: none;
+}
+.section h3 { color: var(--text-accent); font-weight: 700; text-shadow: none; }
+/* Leave Socials headings intentionally smaller and standard-weight. */
+#socials h2,#socials h3 { font-family: 'Segoe UI',Arial,sans-serif; font-size: 1.8rem; font-weight: 600; color: var(--text-accent); text-shadow: none; letter-spacing: normal; }
+.block { border-bottom: 2px solid rgba(242,203,247,.75); box-shadow: none; }
+.block:hover { border-bottom-color: #fff; }
+nav a {
+  border: 2px solid rgba(242,203,247,.9);
+  box-shadow: none;
+  font-weight: 700;
+  transition: transform .2s ease,border-color .2s ease,background-color .2s ease;
+}
+nav a:hover { transform: translateY(-2px); border-color: #fff; background: #30303c; box-shadow: none; }
+.lsn-button {
+  background: linear-gradient(135deg,#586bd9,#7851bf);
+  border: 2px solid #e9dbf5;
+  box-shadow: none;
+  font-weight: 700;
+  transition: transform .2s ease,background-color .2s ease,filter .2s ease;
+}
+.lsn-button:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: none; }
+.lsn-button:active { transform: translateY(0); }
+.profile-card,.crew-container .profile-card,.vacancies-grid .section {
+  background: transparent;
+  border: var(--border-light);
+  box-shadow: none;
+  border-radius: var(--radius-md);
+  transition: transform .22s ease,border-color .22s ease;
+}
+.profile-card:hover,.vacancies-grid .section:hover { border-color: #fff; transform: translateY(-2px); box-shadow: none; }
+.profile-icon { border: 2px solid #e1b8ee; box-shadow: none; }
+.lsn-timetable { border: 2px solid #e1b8ee; box-shadow: none; transition: transform .2s ease; }
+.lsn-timetable:hover { transform: scale(1.005); box-shadow: none; }
+.calendar-frame { border: 2px solid #e1b8ee; box-shadow: none; }
+.campus-group { border-bottom: 2px solid rgba(242,203,247,.85); }
+footer { border-top: 2px solid #e1b8ee; box-shadow: none; }
+@keyframes cleanEnter {
+  from { opacity: .85; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  #socials h2,#socials h3 { font-size: 1.4rem; }
+  .section { border-width: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section { animation: none; opacity: 1; transform: none; }
+  .profile-card:hover,.vacancies-grid .section:hover,.lsn-button:hover,nav a:hover,.lsn-timetable:hover { transform: none; }
+}
